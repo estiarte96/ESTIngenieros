@@ -462,6 +462,13 @@ main {
   transform: none;
 }
 
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 @media (max-width: 768px) {
   .hero {
     padding: 80px 20px;
