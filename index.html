@@ -8,15 +8,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
 
-  <title>EST Ingenieros | Oficina Técnica Virtual & Servicio de Impresión 3D</title>
+  <title>EST Ingenieros | Oficina Técnica Virtual, Diseño CAD e Impresión 3D</title>
   <meta name="description"
-    content="⚙️ Oficina técnica virtual 100% remota. Diseño CAD industrial, impresión 3D y fabricación de recambios descatalogados. ✓ Entregas 48-72h ✓ Envíos a toda España." />
+    content="⚙️ Oficina técnica virtual en Barcelona con servicio remoto a toda España. Diseño CAD industrial, impresión 3D y recambios descatalogados. ✓ Entregas 48-72h." />
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://estingenieros.com/" />
 
-  <link rel="icon" href="/assets/images/favicon.webp">
-  <link rel="icon" type="image/png" href="/assets/images/favicon.webp">
+  <link rel="icon" type="image/webp" href="/assets/images/favicon.webp">
   <meta name="theme-color" content="#1b6e3a">
 
   <script type="text/plain" data-cookieconsent="statistics" async
@@ -29,9 +28,9 @@
   </script>
 
   <!-- Open Graph -->
-  <meta property="og:title" content="EST Ingenieros | Diseño CAD y Fabricación Aditiva Online">
+  <meta property="og:title" content="EST Ingenieros | Diseño CAD, Maquinaria e Impresión 3D Online">
   <meta property="og:description"
-    content="Tu oficina técnica deslocalizada. Diseño 3D de prototipos y servicio de impresión 3D con envío a domicilio.">
+    content="Tu oficina técnica deslocalizada desde Barcelona para toda España. Diseño 3D industrial, ingeniería inversa e impresión 3D en 48-72h.">
   <meta property="og:image" content="https://estingenieros.com/assets/images/og-image.webp">
   <meta property="og:url" content="https://estingenieros.com/">
   <meta property="og:type" content="website">
@@ -39,7 +38,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="EST Ingenieros | Oficina Técnica Virtual">
-  <meta name="twitter:description" content="Diseño CAD e impresión 3D online. Tu socio de ingeniería remoto.">
+  <meta name="twitter:description" content="Diseño CAD, ingeniería inversa e impresión 3D online. Entregas en 48-72h.">
   <meta name="twitter:image" content="https://estingenieros.com/assets/images/og-image.webp">
 
   <!-- Geo Meta (SEO Local) -->
@@ -55,6 +54,9 @@
   <link rel="preconnect" href="https://consent.cookiebot.com">
   <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
 
+  <!-- Preload imagen principal LCP -->
+  <link rel="preload" as="image" href="/portfolio/promo/PF7.webp" fetchpriority="high">
+
   <!-- Fuentes optimizadas -->
   <link rel="preload"
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Oswald:wght@400;500;700&display=swap"
@@ -66,7 +68,7 @@
   </noscript>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/global.css">
 
   <!-- Schema Markup JSON-LD -->
   <script type="application/ld+json">
@@ -75,9 +77,9 @@
     "@type": "ProfessionalService",
     "name": "EST Ingenieros",
     "image": "https://estingenieros.com/assets/images/og-image.webp",
-    "description": "Oficina técnica virtual especializada en diseño CAD, impresión 3D e ingeniería inversa.",
-    "url": "https://estingenieros.com",
-    "telephone": "+34-XXX-XXX-XXX",
+    "description": "Oficina técnica virtual en Barcelona especializada en diseño CAD industrial, maquinaria a medida, impresión 3D e ingeniería inversa para toda España.",
+    "url": "https://estingenieros.com/",
+    "telephone": "+34-937-525-129",
     "email": "p.estiarte@gmail.com",
     "address": {
       "@type": "PostalAddress",
@@ -94,8 +96,12 @@
       "@type": "Country",
       "name": "España"
     },
+    "sameAs": [
+      "https://www.linkedin.com/in/josep-estiarte",
+      "https://www.instagram.com/est_ingenieros/"
+    ],
     "priceRange": "€€",
-    "serviceType": ["Diseño CAD", "Impresión 3D", "Ingeniería Inversa", "Oficina Técnica Virtual", "Fabricación Aditiva"]
+    "serviceType": ["Diseño CAD", "Impresión 3D", "Ingeniería Inversa", "Oficina Técnica Virtual", "Fabricación Aditiva", "Maquinaria Industrial"]
   }
   </script>
 </head>
@@ -104,96 +110,219 @@
 
   <div data-include="header.html"></div>
 
-  <section class="hero" data-reveal>
-    <div class="hero-content">
-      <h1>Oficina Técnica Virtual <br>& Impresión 3D</h1>
-      <p>Ingeniería de diseño y fabricación aditiva bajo demanda. Transformamos tus ideas en archivos digitales o piezas
-        físicas sin que tengas que desplazarte.</p>
+  <section class="hero-modern">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="hero-badge"><i class="fa fa-check-circle" aria-hidden="true"></i> Oficina Técnica Virtual · Barcelona y toda España</span>
+        <h1>Diseño CAD Industrial <span>&amp; Impresión 3D</span> Bajo Demanda</h1>
+        <p class="hero-lead">Transformamos bocetos, planos o piezas rotas en modelos CAD paramétricos, maquinaria a medida y recambios técnicos impresos en 3D sin desplazamientos.</p>
 
-      <div class="hero-btns">
-        <a class="btn-primary" href="contacto.html?asunto=Presupuesto-3D">Cotizar Diseño 3D</a>
-        <a class="btn-primary" style="background:white; color:black; border:1px solid #ccc;"
-          href="contacto.html?asunto=Presupuesto-Impresion-3D">Cotizar Impresión 3D</a>
+        <div class="hero-actions">
+          <a class="btn-primary" href="/contacto?asunto=Presupuesto-3D">Pedir Presupuesto en 24h</a>
+          <a class="btn-outline-light" href="/portfolio/">Ver Casos de Éxito →</a>
+        </div>
+
+        <div class="trust-bar">
+          <div class="trust-item">
+            <strong>48 – 72h</strong>
+            <span>Plazo habitual de entrega</span>
+          </div>
+          <div class="trust-item">
+            <strong>STEP · STL · PDF</strong>
+            <span>Archivos listos para taller</span>
+          </div>
+          <div class="trust-item">
+            <strong>100% Remoto</strong>
+            <span>Envíos a toda España</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-visual-card">
+          <img src="/portfolio/promo/PF7.webp" alt="Célula de paletizado automático diseñada por EST Ingenieros" width="600" height="450" fetchpriority="high" decoding="async">
+          <div class="hero-visual-caption">
+            <span>Proyecto real: Célula de Paletizado Automático</span>
+            <a href="/portfolio/PF7/PF7">Ver ficha →</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <main class="wrap">
 
-    <section class="grid-home" data-reveal style="margin-top: -50px; position: relative; z-index: 2;">
-      <a href="diseno3d.html" class="card-home">
-        <i class="fa fa-pen-ruler"></i>
+    <section class="grid-home" style="margin-top: -46px; position: relative; z-index: 3;">
+      <a href="/diseno3d" class="card-home">
+        <i class="fa fa-pen-ruler" aria-hidden="true"></i>
         <h3>Diseño CAD Remoto</h3>
-        <p>Modelado paramétrico de piezas, planos técnicos y validación mecánica desde nuestra oficina técnica virtual.
-        </p>
+        <p>Modelado paramétrico en SolidWorks, planos técnicos ISO y validación mecánica desde nuestra oficina técnica virtual.</p>
       </a>
 
-      <a href="Calculadora3D.html" class="card-home">
-        <i class="fa fa-cubes"></i>
-        <h3>Impresión 3D Online</h3>
-        <p>Servicio de fabricación bajo demanda. Sube tu STL y recibe piezas en materiales técnicos (PLA, PETG, ABS,
-          Resina).</p>
+      <a href="/impresion3d" class="card-home">
+        <i class="fa fa-cubes" aria-hidden="true"></i>
+        <h3>Impresión 3D Técnica</h3>
+        <p>Fabricación aditiva bajo demanda en materiales industriales (PLA+, PETG, ASA, ABS, TPU y Nylon-Carbono).</p>
       </a>
 
-      <a href="IngenieriaInversa.html" class="card-home">
-        <i class="fa fa-rotate"></i>
+      <a href="/IngenieriaInversa" class="card-home">
+        <i class="fa fa-rotate" aria-hidden="true"></i>
         <h3>Ingeniería Inversa</h3>
-        <p>¿Piezas rotas o descatalogadas? Envíanos la pieza física, la digitalizamos y fabricamos el recambio.</p>
-
+        <p>¿Piezas rotas o descatalogadas sin plano? Digitalizamos tu muestra física y fabricamos el recambio reforzado.</p>
       </a>
     </section>
 
-    <section class="sectors-box" data-reveal style="margin: 80px 0; padding: 20px;">
-      <div
-        style="max-width: 1000px; margin: 0 auto; background: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); border: 1px solid #eee;">
+    <section class="process-section" data-reveal>
+      <div class="section-header">
+        <h2>Cómo Trabajamos en 4 Pasos</h2>
+        <p>Un flujo ágil pensado para empresas de mantenimiento, fabricantes e inventores que no pueden perder tiempo.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-step">
+          <span class="step-num">01</span>
+          <h3>Envía tu idea o pieza</h3>
+          <p>Compártenos un boceto, plano 2D, archivo STL/STEP o mándanos la pieza rota por mensajería.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">02</span>
+          <h3>Presupuesto en &lt;24h</h3>
+          <p>Analizamos viabilidad mecánica, tolerancias y material óptimo antes de darte un precio cerrado.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">03</span>
+          <h3>Diseño y Fabricación</h3>
+          <p>Modelamos el CAD paramétrico con validación DFM e imprimimos o preparamos planos de taller.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">04</span>
+          <h3>Entrega en 48-72h</h3>
+          <p>Recibes tus archivos digitales o piezas físicas listas para montar en cualquier punto de España.</p>
+        </div>
+      </div>
+    </section>
 
-        <h2 style="text-align: center; margin-bottom: 15px;">Experiencia Multisectorial</h2>
-        <p style="text-align: center; max-width: 600px; margin: 0 auto 40px; color: #666;">
-          Aplicamos estándares industriales en cada diseño 3D y pieza que fabricamos, sin importar dónde estés.
-        </p>
+    <section class="featured-projects" data-reveal>
+      <div class="section-header">
+        <h2>Proyectos Reales de Ingeniería</h2>
+        <p>Soluciones diseñadas y validadas para entornos industriales exigentes.</p>
+      </div>
+
+      <div class="projects-showcase">
+        <article class="project-card">
+          <a href="/portfolio/PF1/PF1">
+            <img src="/portfolio/promo/PF1.webp" alt="Máquina de Corte de Burletes automatizada" width="400" height="210" loading="lazy" decoding="async">
+          </a>
+          <div class="project-card-body">
+            <span class="project-metric">Productividad x4</span>
+            <h3>Máquina de Corte de Burletes</h3>
+            <p>Estación semiautomática diseñada a medida para eliminar mermas y multiplicar la velocidad de corte.</p>
+            <a href="/portfolio/PF1/PF1" class="proj-link">Ver caso de éxito →</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a href="/portfolio/PF7/PF7">
+            <img src="/portfolio/promo/PF7.webp" alt="Célula de Paletizado Automático de Cajas" width="400" height="210" loading="lazy" decoding="async">
+          </a>
+          <div class="project-card-body">
+            <span class="project-metric">Final de Línea</span>
+            <h3>Célula de Paletizado Automático</h3>
+            <p>Agrupado y apilado continuo de cajas con patrones configurables para reducir fatiga y cuellos de botella.</p>
+            <a href="/portfolio/PF7/PF7" class="proj-link">Ver caso de éxito →</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a href="/portfolio/PF5/PF5">
+            <img src="/portfolio/promo/PF5.webp" alt="Cortadora Automática de Cinta CNC" width="400" height="210" loading="lazy" decoding="async">
+          </a>
+          <div class="project-card-body">
+            <span class="project-metric">Precisión Milimétrica</span>
+            <h3>Cortadora Automática de Cinta</h3>
+            <p>Sistema compacto CNC con alimentación por bobina diseñado para cortes repetitivos limpios y rápidos.</p>
+            <a href="/portfolio/PF5/PF5" class="proj-link">Ver caso de éxito →</a>
+          </div>
+        </article>
+      </div>
+
+      <div style="text-align: center; margin-top: 32px;">
+        <a href="/portfolio/" class="btn-secondary">Explorar los 7 casos del portfolio</a>
+      </div>
+    </section>
+
+    <section class="sectors-box" data-reveal style="margin: 70px 0;">
+      <div style="max-width: 1100px; margin: 0 auto; background: #ffffff; padding: 40px 28px; border-radius: 14px; box-shadow: 0 5px 20px rgba(0,0,0,0.04); border: 1px solid var(--line);">
+        <div class="section-header" style="margin-bottom: 32px;">
+          <h2>Experiencia Multisectorial</h2>
+          <p>Aplicamos estándares industriales (ISO, DIN, DFM) en cada diseño 3D y pieza que fabricamos.</p>
+        </div>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
-
-          <div style="text-align: center; padding: 20px;">
-            <i class="fa fa-car" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
+          <div style="text-align: center; padding: 16px;">
+            <i class="fa fa-car" aria-hidden="true" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
             <h4 style="margin: 10px 0 5px;">Automoción</h4>
-            <p style="font-size: 0.85rem; color: #666;">Diseño de útiles de control y prototipos funcionales.</p>
+            <p style="font-size: 0.88rem; color: var(--muted);">Útiles de control, recambios de clásicos y prototipos funcionales.</p>
           </div>
 
-          <div style="text-align: center; padding: 20px;">
-            <i class="fa fa-box-open" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
+          <div style="text-align: center; padding: 16px;">
+            <i class="fa fa-box-open" aria-hidden="true" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
             <h4 style="margin: 10px 0 5px;">Packaging</h4>
-            <p style="font-size: 0.85rem; color: #666;">Validación volumétrica de envases y repuestos de línea.</p>
+            <p style="font-size: 0.88rem; color: var(--muted);">Finales de línea, transportadores modulares y repuestos de máquina.</p>
           </div>
 
-          <div style="text-align: center; padding: 20px;">
-            <i class="fa fa-gears" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
+          <div style="text-align: center; padding: 16px;">
+            <i class="fa fa-gears" aria-hidden="true" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
             <h4 style="margin: 10px 0 5px;">Mantenimiento</h4>
-            <p style="font-size: 0.85rem; color: #666;">Fabricación de recambios plásticos descatalogados.</p>
+            <p style="font-size: 0.88rem; color: var(--muted);">Stock digital y fabricación rápida de piezas descatalogadas.</p>
           </div>
 
-          <div style="text-align: center; padding: 20px;">
-            <i class="fa fa-lightbulb" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
-            <h4 style="margin: 10px 0 5px;">Producto</h4>
-            <p style="font-size: 0.85rem; color: #666;">Desarrollo de carcasas IoT y bienes de consumo.</p>
+          <div style="text-align: center; padding: 16px;">
+            <i class="fa fa-lightbulb" aria-hidden="true" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
+            <h4 style="margin: 10px 0 5px;">Producto &amp; IoT</h4>
+            <p style="font-size: 0.88rem; color: var(--muted);">Carcasas electrónicas a medida y validación previa a molde.</p>
           </div>
+        </div>
+      </div>
+    </section>
 
+    <section class="about-box" data-reveal>
+      <div>
+        <span class="proj-cat" style="color: var(--primary);">Sobre EST Ingenieros</span>
+        <h2 style="font-size: 2rem; margin-bottom: 14px;">Trato Directo con Ingeniería, Sin Intermediarios</h2>
+        <p style="color: var(--muted); margin-bottom: 14px;">Desde nuestra base en <strong>Barcelona</strong> actuamos como la extensión técnica de pymes industriales, talleres y particulares en toda España. Cada archivo pasa por criterio real de fabricación para que encaje a la primera en taller o en impresora 3D.</p>
+        <p style="color: var(--muted); margin-bottom: 0;">¿Prefieres consultar dudas antes de pedir presupuesto? Escríbenos por WhatsApp con una foto o boceto y te orientamos sin compromiso.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="about-stat">
+          <strong>DFM Real</strong>
+          <span>Diseño orientado a mecanizado, chapa e impresión 3D</span>
+        </div>
+        <div class="about-stat">
+          <strong>+24h</strong>
+          <span>Respuesta técnica y presupuesto sin burocracia</span>
+        </div>
+        <div class="about-stat">
+          <strong>Confidencial</strong>
+          <span>Protección total de tus planos y prototipos</span>
+        </div>
+        <div class="about-stat">
+          <strong>Guías CAD</strong>
+          <span><a href="/blog/" style="color:var(--primary); font-weight:600;">Explora el blog técnico →</a></span>
         </div>
       </div>
     </section>
 
     <section class="cta-box" data-reveal>
-      <h2>¿Tienes un proyecto en mente?</h2>
-      <p>Cuéntanos qué necesitas. Si tienes el archivo 3D, adjúntalo; si no, nosotros lo diseñamos.</p>
-      <a class="btn-primary" style="background:white; color:black;" href="contacto.html?asunto=General">Contactar con
-        Oficina Técnica</a>
+      <h2>¿Tienes un proyecto o una pieza rota?</h2>
+      <p>Cuéntanos qué necesitas. Si tienes el archivo 3D, adjúntalo; si no, nosotros lo diseñamos desde cero.</p>
+      <a class="btn-primary btn-cta-light" href="/contacto?asunto=General">Contactar con Oficina Técnica</a>
     </section>
 
   </main>
 
   <div data-include="footer.html"></div>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
 </body>
 
 </html>

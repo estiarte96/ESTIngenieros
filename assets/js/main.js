@@ -21,8 +21,14 @@ document.addEventListener("DOMContentLoaded", async () => {
             const res = await fetch(file);
             if (res.ok) {
                 el.outerHTML = await res.text();
-                // Si acabamos de cargar el header, activamos los links
-                if (file.includes('header')) markActiveLink();
+                // Si acabamos de cargar el header, activamos los links y el dropdown móvil
+                if (file.includes('header')) {
+                    markActiveLink();
+                    initMobileDropdowns();
+                }
+                if (file.includes('footer')) {
+                    initTrackingEvents();
+                }
             }
         } catch (err) {
             console.error("Error cargando:", file, err);
@@ -37,7 +43,39 @@ document.addEventListener("DOMContentLoaded", async () => {
     }, { threshold: 0.1 });
 
     document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+    initTrackingEvents();
 });
+
+// Dropdown táctil en móvil para submenús del header
+function initMobileDropdowns() {
+    document.querySelectorAll('.nav-dropdown > a').forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768) {
+                const parent = trigger.parentElement;
+                if (!parent.classList.contains('active')) {
+                    e.preventDefault();
+                    parent.classList.add('active');
+                }
+            }
+        });
+    });
+}
+
+// Seguimiento de eventos de conversión en GA4 (WhatsApp, teléfono, email)
+function initTrackingEvents() {
+    document.querySelectorAll('[data-track]').forEach(el => {
+        if (el.dataset.trackBound) return;
+        el.dataset.trackBound = '1';
+        el.addEventListener('click', () => {
+            if (typeof gtag === 'function') {
+                gtag('event', el.dataset.track, {
+                    event_category: 'engagement',
+                    event_label: window.location.pathname
+                });
+            }
+        });
+    });
+}
 
 // Función para marcar el link activo según la URL
 function markActiveLink() {

@@ -12,7 +12,7 @@
     content="⚙️ Diseño 3D profesional 100% remoto. Modelado CAD industrial, planos técnicos y archivos listos para fabricar. ✓ Sin desplazamientos ✓ Entregas 48h. Consulta gratis." />
 
   <!-- Canonical URL -->
-  <link rel="canonical" href="https://estingenieros.com/diseno3d.html" />
+  <link rel="canonical" href="https://estingenieros.com/diseno3d" />
 
   <script type="text/plain" data-cookieconsent="statistics" async
     src="https://www.googletagmanager.com/gtag/js?id=G-TBZK1N6QGS"></script>
@@ -28,7 +28,7 @@
   <meta property="og:description"
     content="Servicio de diseño CAD industrial y modelado 3D remoto. Convertimos tus ideas en archivos listos para fabricación.">
   <meta property="og:image" content="https://estingenieros.com/assets/images/Diseno3D.webp">
-  <meta property="og:url" content="https://estingenieros.com/diseno3d.html">
+  <meta property="og:url" content="https://estingenieros.com/diseno3d">
   <meta property="og:type" content="website">
 
   <!-- Twitter Card -->
@@ -104,6 +104,38 @@
     }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Qué formatos de archivo entregáis en el servicio de diseño 3D?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Entregamos archivos universales STEP/IGES para mecanizado o molde, STL/3MF validados para impresión 3D y planos técnicos 2D acotados en PDF/DXF con tolerancias ISO."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Puedo encargar un diseño CAD sin tener planos previos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Trabajamos a partir de bocetos a mano, fotos con medidas de referencia o muestras físicas que puedes enviarnos a nuestra oficina técnica en Barcelona."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuál es el plazo habitual de entrega de un diseño 3D?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Para piezas unitarias y carcasas el plazo habitual es de 48 a 72 horas. Para conjuntos mecánicos o maquinaria a medida definimos un calendario por hitos desde el presupuesto."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
@@ -112,7 +144,7 @@
 
   <main class="wrap">
 
-    <section class="page-intro" style="padding-bottom: 20px;" data-reveal>
+    <section class="page-intro" style="padding-bottom: 20px;">
       <h1>Diseño 3D y Oficina Técnica Virtual</h1>
       <p class="lead">Convertimos tus ideas en archivos listos para fabricar. Tu socio de ingeniería <strong>100%
           remoto</strong>, ágil y sin burocracia presencial.</p>
@@ -131,12 +163,12 @@
           <li>Optimización de piezas para reducción de costes.</li>
         </ul>
         <div class="hero-btns" style="margin-top: 25px;">
-          <a class="btn-primary" href="contacto.html?asunto=Presupuesto-3D">Solicitar propuesta</a>
+          <a class="btn-primary" href="/contacto?asunto=Presupuesto-3D">Solicitar propuesta</a>
         </div>
       </div>
       <div class="proj-img-col">
-        <img decoding="async" loading="lazy" src="assets/images/Diseno3D.webp" alt="Modelado CAD industrial remoto"
-          style="border-radius: 8px; border: 1px solid var(--line);">
+        <img decoding="async" fetchpriority="high" src="assets/images/Diseno3D.webp" alt="Modelado CAD industrial remoto"
+          width="600" height="400" style="border-radius: 8px; border: 1px solid var(--line);">
       </div>
     </section>
 
@@ -207,11 +239,28 @@
     </section>
 
 
+    <section class="faq-section" data-reveal>
+      <h2>Preguntas frecuentes sobre Diseño 3D</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>¿Qué formatos de archivo entregáis?</summary>
+          <p>Entregamos modelos paramétricos universales (<strong>STEP / IGES</strong>), archivos listos para impresión 3D (<strong>STL / 3MF</strong>) y planos técnicos 2D en <strong>PDF / DXF</strong> con tolerancias ISO listas para taller.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Puedo encargar un diseño si solo tengo un boceto o una idea?</summary>
+          <p>Sí. Solo necesitas enviarnos un croquis a mano, fotografías con medidas orientativas o la pieza física. Nuestro equipo en Barcelona trabaja 100% en remoto para toda España.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cuál es el plazo de entrega habitual?</summary>
+          <p>Piezas y carcasas unitarias en <strong>48-72 horas</strong>. Para utillajes o maquinaria a medida establecemos entregables parciales con validación 3D previa a fabricación.</p>
+        </details>
+      </div>
+    </section>
+
     <section class="cta-box" data-reveal>
       <h2>¿Listo para digitalizar tu idea?</h2>
-      <p>Sin reuniones interminables. Comunicación fluida vía email o videollamada y entregas puntuales.</p>
-      <a class="btn-primary" style="background:white; color:black;" href="contacto.html?asunto=Presupuesto-3D">Solicitar
-        propuesta técnica</a>
+      <p>Sin reuniones interminables. Comunicación fluida vía email, WhatsApp o videollamada y entregas puntuales.</p>
+      <a class="btn-primary btn-cta-light" href="/contacto?asunto=Presupuesto-3D">Solicitar propuesta técnica</a>
     </section>
 
   </main>

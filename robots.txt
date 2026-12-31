@@ -2,18 +2,17 @@
 User-agent: *
 Allow: /
 
-# Bloquear archivos y directorios no indexables
-Disallow: /assets/js/
-Disallow: /assets/css/
+# Bloquear archivos internos y paneles privados
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /portfolio/promo/
+Disallow: /instagram_plan_18/
+Disallow: /fotos_est_ingenieros/
 Disallow: /.git/
 Disallow: /desktop.ini
 Disallow: /INSTRUCCIONES_GOOGLE_SCRIPT.md
 Disallow: /README.md
 Disallow: /ESTRATEGIA_SEO.md
-
-# Permitir recursos importantes
-Allow: /assets/images/
-Allow: /assets/Maquinas/
 
 # Sitemap
 Sitemap: https://estingenieros.com/sitemap.xml

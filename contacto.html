@@ -12,12 +12,29 @@
     content="📞 Solicita presupuesto para diseño CAD, impresión 3D o maquinaria a medida. Respuesta en 24h. ✓ Asesoría técnica gratuita ✓ WhatsApp disponible." />
 
   <!-- Canonical URL -->
-  <link rel="canonical" href="https://estingenieros.com/contacto.html" />
+  <link rel="canonical" href="https://estingenieros.com/contacto" />
 
   <meta property="og:title" content="Contacta con EST Ingenieros | Presupuestos Técnicos">
   <meta property="og:description"
     content="Solicita información sobre nuestros servicios de diseño CAD, prototipado y maquinaria industrial.">
   <meta property="og:image" content="https://estingenieros.com/assets/images/og-image.webp">
+  <meta property="og:url" content="https://estingenieros.com/contacto">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contacto y Presupuestos | EST Ingenieros",
+    "url": "https://estingenieros.com/contacto",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "EST Ingenieros",
+      "telephone": "+34-937-525-129",
+      "email": "p.estiarte@gmail.com"
+    }
+  }
+  </script>
 
   <script type="text/plain" data-cookieconsent="statistics" async
     src="https://www.googletagmanager.com/gtag/js?id=G-TBZK1N6QGS"></script>
@@ -122,10 +139,14 @@
               (Para archivos mayores, incluye un enlace de descarga en el mensaje).</p>
           </div>
 
-          <div style="margin-bottom: 15px; font-size: 13px; color: var(--muted);">
-            <label><input type="checkbox" required> Acepto la política de privacidad y el tratamiento de datos
-              técnicos.</label>
+          <div style="margin-bottom: 18px; font-size: 13px; color: var(--muted);">
+            <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+              <input type="checkbox" required style="margin-top:3px;">
+              <span>Acepto la <a href="/politica-privacidad" target="_blank" style="color:var(--primary); text-decoration:underline;">política de privacidad</a> y el tratamiento confidencial de mis archivos técnicos.</span>
+            </label>
           </div>
+
+          <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
 
           <button type="submit" class="btn-submit">Solicitar Presupuesto Técnico</button>
         </form>
@@ -206,16 +227,25 @@
           });
 
           const data = await res.json();
+          const statusEl = document.getElementById("form-status");
 
           if (data.result === "success") {
-            alert("¡Mensaje enviado correctamente! Hemos recibido tu consulta y el archivo.");
+            if (typeof gtag === "function") {
+              gtag("event", "generate_lead", { event_category: "contact", event_label: payload.material });
+            }
+            statusEl.className = "form-status success";
+            statusEl.textContent = "✓ ¡Mensaje enviado correctamente! Hemos recibido tu consulta y responderemos en menos de 24h.";
+            statusEl.hidden = false;
             form.reset();
           } else {
             throw new Error(data.error || "Error del servidor");
           }
         } catch (err) {
           console.error(err);
-          alert("Hubo un error al enviar: " + err.message);
+          const statusEl = document.getElementById("form-status");
+          statusEl.className = "form-status error";
+          statusEl.textContent = "No hemos podido enviar el formulario (" + err.message + "). Puedes escribirnos directamente por WhatsApp o email.";
+          statusEl.hidden = false;
         } finally {
           btn.disabled = false; btn.innerText = originalText;
         }

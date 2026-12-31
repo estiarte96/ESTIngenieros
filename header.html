@@ -1,27 +1,26 @@
-<nav class="navbar">
-    <a href="/" class="navbar-logo">
-        <img src="/assets/images/bg-logo.webp" alt="EST Ingenieros Logo">
+<nav class="navbar" aria-label="Navegación principal">
+    <a href="/" class="navbar-logo" aria-label="EST Ingenieros - Inicio">
+        <img src="/assets/images/bg-logo.webp" alt="EST Ingenieros Logo" width="140" height="42" decoding="async">
     </a>
 
-    <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" />
-    <label for="nav-toggle" class="nav-toggle">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" aria-label="Abrir menú de navegación" />
+    <label for="nav-toggle" class="nav-toggle" aria-label="Menú">
         <span></span><span></span><span></span>
     </label>
 
     <ul class="navbar-nav">
         <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="/diseno3d.html" class="nav-link">Diseño 3D</a></li>
+        <li><a href="/diseno3d" class="nav-link">Diseño 3D</a></li>
         <li class="nav-dropdown">
-            <a href="/impresion3d.html" class="nav-link">Impresión 3D <i class="fa fa-chevron-down"></i></a>
+            <a href="/impresion3d" class="nav-link">Impresión 3D <i class="fa fa-chevron-down" aria-hidden="true"></i></a>
             <ul class="dropdown-menu">
-                <li><a href="/impresion3d.html">Impresión 3D</a></li>
-                <li><a href="/Calculadora3D.html">Calculadora de Precios</a></li>
+                <li><a href="/impresion3d">Servicio de Impresión 3D</a></li>
+                <li><a href="/IngenieriaInversa">Ingeniería Inversa</a></li>
+                <li><a href="/Calculadora3D">Calculadora de Precios</a></li>
             </ul>
         </li>
         <li><a href="/portfolio/" class="nav-link">Portfolio</a></li>
         <li><a href="/blog/" class="nav-link">Blog</a></li>
-        <li><a href="/contacto.html" class="nav-link">Contacto</a></li>
-
+        <li><a href="/contacto" class="nav-link nav-cta">Presupuesto</a></li>
     </ul>
-
 </nav>

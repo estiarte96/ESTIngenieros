@@ -12,7 +12,15 @@
         content="🔧 Impresión 3D profesional y fabricación de recambios descatalogados. Especialistas en piezas de coche, maquinaria y electrodomésticos. ✓ Materiales técnicos ✓ Envío 48-72h." />
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://estingenieros.com/impresion3d.html" />
+    <link rel="canonical" href="https://estingenieros.com/impresion3d" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Servicio de Impresión 3D Online y Recambios Descatalogados | EST Ingenieros">
+    <meta property="og:description"
+        content="Fabricamos piezas y recambios descatalogados en PLA, PETG, ASA, ABS, TPU y Nylon-Carbono con envío 48-72h a toda España.">
+    <meta property="og:image" content="https://estingenieros.com/assets/images/imp3d.webp">
+    <meta property="og:url" content="https://estingenieros.com/impresion3d">
+    <meta property="og:type" content="website">
 
     <script type="text/plain" data-cookieconsent="statistics" async
         src="https://www.googletagmanager.com/gtag/js?id=G-TBZK1N6QGS"></script>
@@ -28,7 +36,7 @@
     <meta name="twitter:title" content="Impresión 3D y Recambios Descatalogados | EST Ingenieros">
     <meta name="twitter:description"
         content="Fabricamos recambios de coches y maquinaria en materiales técnicos. Envío rápido a toda España.">
-    <meta name="twitter:image" content="https://estingenieros.com/assets/images/recambio-coche-3d.webp">
+    <meta name="twitter:image" content="https://estingenieros.com/assets/images/imp3d.webp">
 
     <!-- Preconnect optimización -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -96,6 +104,38 @@
       }
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Podéis imprimir una pieza si no tengo el archivo 3D?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Puedes enviarnos la pieza rota o desgastada y realizamos ingeniería inversa para modelarla en CAD y fabricar el recambio reforzado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué material recomendáis para piezas de coche o exterior?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para automoción, exterior y temperaturas elevadas recomendamos ASA, ABS o Nylon con fibra de carbono, que resisten rayos UV y esfuerzos mecánicos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto tarda el envío de las piezas impresas en 3D?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El plazo habitual de fabricación y envío urgente a toda España desde Barcelona es de 48 a 72 horas laborables."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
@@ -104,7 +144,7 @@
 
     <main class="wrap">
 
-        <section class="page-intro" style="padding-bottom: 20px;" data-reveal>
+        <section class="page-intro" style="padding-bottom: 20px;">
             <h1>Impresión 3D y Recambios a Medida</h1>
             <p class="lead">¿Tu coche o máquina está parado por una pieza que ya no se vende?
                 <br><strong>No busques en desguaces. La fabricamos nueva para ti.</strong>
@@ -130,12 +170,12 @@
                 </ol>
 
                 <div class="hero-btns" style="margin-top: 25px;">
-                    <a class="btn-primary" href="contacto.html?asunto=Ingenieria-Inversa">Recuperar mi pieza</a>
+                    <a class="btn-primary" href="/contacto?asunto=Ingenieria-Inversa">Recuperar mi pieza</a>
                 </div>
             </div>
             <div class="proj-img-col">
-                <img decoding="async" loading="lazy" src="assets/images/imp3d.webp" alt="Comparativa pieza original vs pieza impresa 3D"
-                    style="border-radius: 8px; border: 1px solid var(--line);">
+                <img decoding="async" fetchpriority="high" src="assets/images/imp3d.webp" alt="Comparativa pieza original vs pieza impresa 3D"
+                    width="600" height="400" style="border-radius: 8px; border: 1px solid var(--line);">
             </div>
         </section>
 
@@ -263,12 +303,28 @@
             </div>
         </section>
 
+        <section class="faq-section" data-reveal>
+            <h2>Preguntas frecuentes sobre Impresión 3D</h2>
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>¿Podéis fabricar un recambio si no tengo el archivo 3D?</summary>
+                    <p>Sí. Nos envías la pieza rota (incluso en varios trozos), la medimos y reconstruimos en 3D reforzando los puntos débiles antes de imprimirla.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Qué material resiste calor, sol o uso en automoción?</summary>
+                    <p>Para piezas expuestas al sol o dentro de un vehículo usamos <strong>ASA, ABS o Nylon-Carbono</strong>, evitando deformaciones que sufriría un PLA estándar.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Hacéis envíos fuera de Barcelona?</summary>
+                    <p>Sí, enviamos a toda España por mensajería urgente en <strong>48-72h</strong> tras validar el archivo o presupuesto.</p>
+                </details>
+            </div>
+        </section>
+
         <section class="cta-box" data-reveal>
             <h2>¿Tienes el archivo o la pieza?</h2>
-            <p>Súbelo ahora y recibe tu presupuesto en menos de 24 horas. Producción ágil y envío urgente a toda España.
-            </p>
-            <a class="btn-primary" style="background:white; color:black;"
-                href="contacto.html?asunto=Presupuesto-Impresion-3D">Pedir Cotización</a>
+            <p>Envíanos tu consulta y recibe presupuesto en menos de 24 horas. Producción ágil y envío urgente a toda España.</p>
+            <a class="btn-primary btn-cta-light" href="/contacto?asunto=Presupuesto-Impresion-3D">Pedir Cotización</a>
         </section>
 
     </main>
