@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Revisió 18 Fotos · @est_ingenieros</title>
+  <style>
+    :root {
+      --bg: #0c0e0f;
+      --card: #15181a;
+      --line: #272c30;
+      --text: #eef1f3;
+      --muted: #98a2aa;
+      --green: #1b6e3a;
+      --red: #d94343;
+      --red-bg: rgba(217, 67, 67, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 60px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12, 14, 15, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 20px;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button {
+      border: 1px solid var(--line);
+      background: #1d2225;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    button:hover { border-color: #4d5860; }
+    button.primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    button.primary:hover { filter: brightness(1.1); }
+    button.danger {
+      background: var(--red-bg);
+      border-color: rgba(217, 67, 67, 0.45);
+      color: #ff9c9c;
+    }
+    button.active-tab {
+      background: #eef1f3;
+      color: #0c0e0f;
+      border-color: #eef1f3;
+    }
+    .badge-count {
+      background: var(--red);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card.rejected {
+      border-color: var(--red);
+      box-shadow: 0 0 0 1px var(--red);
+    }
+    .img-box {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #0a0b0c;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.15s ease;
+    }
+    .card.rejected .img-box img { opacity: 0.6; }
+    .pill-num {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .pill-fmt {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(27, 110, 58, 0.9);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+    }
+    .rejected-tag {
+      display: none;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .card.rejected .rejected-tag { display: flex; }
+    .rejected-tag span {
+      background: var(--red);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      letter-spacing: 0.6px;
+    }
+    .meta {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+    }
+    .btn-reject {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+    .card.rejected .btn-reject {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    .note {
+      display: none;
+      width: 100%;
+      background: #0d1012;
+      border: 1px solid rgba(217, 67, 67, 0.45);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      outline: none;
+    }
+    .card.rejected .note { display: block; }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 60px 20px;
+      display: none;
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>Revisió de fotos base · @est_ingenieros</h1>
+        <div class="sub">Fes clic a una foto per ampliar-la · Marca les que vulguis repetir i prem <strong>Copiar llista</strong></div>
+      </div>
+      <div class="controls">
+        <button id="tabAll" class="active-tab" onclick="setFilter('all')">Totes (18)</button>
+        <button id="tabRejected" onclick="setFilter('rejected')">Per repetir <span id="rejCount" class="badge-count">0</span></button>
+        <button class="primary" onclick="copyList()">📋 Copiar llista</button>
+        <button class="danger" onclick="clearAll()">Desmarcar totes</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty">Encara no has marcat cap foto per repetir.</div>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <div id="toast" class="toast">Llista copiada! Enganxa-la al xat</div>
+
+  <script>
+    const POSTS = [
+      { n: "01", dir: "01_parametrico", fmt: "REEL", title: "PARAMÉTRICO" },
+      { n: "02", dir: "02_tolerancias", fmt: "CARRUSEL", title: "TOLERANCIAS" },
+      { n: "03", dir: "03_colisiones", fmt: "FOTO", title: "COLISIONES" },
+      { n: "04", dir: "04_pacf_vs_petg", fmt: "CARRUSEL", title: "PA-CF vs PETG" },
+      { n: "05", dir: "05_tpu_flex", fmt: "FOTO", title: "TPU FLEX" },
+      { n: "06", dir: "06_sol_y_calor", fmt: "REEL", title: "SOL Y CALOR" },
+      { n: "07", dir: "07_descatalogado", fmt: "FOTO", title: "DESCATALOGADO" },
+      { n: "08", dir: "08_escaneo_3d", fmt: "REEL", title: "ESCANEO 3D" },
+      { n: "09", dir: "09_stock_digital", fmt: "CARRUSEL", title: "STOCK DIGITAL" },
+      { n: "10", dir: "10_orientacion", fmt: "REEL", title: "ORIENTACIÓN" },
+      { n: "11", dir: "11_roscas_3d", fmt: "CARRUSEL", title: "ROSCAS 3D" },
+      { n: "12", dir: "12_chapa_3d", fmt: "FOTO", title: "CHAPA 3D" },
+      { n: "13", dir: "13_carcasas", fmt: "CARRUSEL", title: "CARCASAS" },
+      { n: "14", dir: "14_automatizacion", fmt: "FOTO", title: "AUTOMATIZACIÓN" },
+      { n: "15", dir: "15_utillajes", fmt: "REEL", title: "UTILLAJES" },
+      { n: "16", dir: "16_optimizacion", fmt: "FOTO", title: "OPTIMIZACIÓN" },
+      { n: "17", dir: "17_48_72_horas", fmt: "REEL", title: "48-72 HORAS" },
+      { n: "18", dir: "18_coste_real", fmt: "CARRUSEL", title: "COSTE REAL" }
+    ];
+
+    const STORAGE_KEY = "est_ig_18_review_v1";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let filter = "all";
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function toggleReject(n) {
+      if (state[n]) delete state[n];
+      else state[n] = { note: "" };
+      save();
+      render();
+    }
+
+    function updateNote(n, val) {
+      if (!state[n]) state[n] = { note: "" };
+      state[n].note = val;
+      save();
+    }
+
+    function setFilter(f) {
+      filter = f;
+      document.getElementById("tabAll").classList.toggle("active-tab", f === "all");
+      document.getElementById("tabRejected").classList.toggle("active-tab", f === "rejected");
+      render();
+    }
+
+    function clearAll() {
+      state = {};
+      save();
+      render();
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    async function copyList() {
+      const items = POSTS.filter(p => state[p.n]);
+      if (!items.length) {
+        showToast("Primer marca alguna foto per repetir");
+        return;
+      }
+      const lines = items.map(p => {
+        const note = (state[p.n].note || "").trim();
+        return `- ${p.n} (${p.title})${note ? ": " + note : ""}`;
+      });
+      const text = "Repeteix aquestes fotos base:\n" + lines.join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Llista copiada! Enganxa-la al xat");
+      } catch {
+        prompt("Copia aquest text i enganxa'l al xat:", text);
+      }
+    }
+
+    function render() {
+      const grid = document.getElementById("grid");
+      const rejCount = Object.keys(state).length;
+      document.getElementById("rejCount").textContent = rejCount;
+
+      const visible = POSTS.filter(p => filter === "all" || Boolean(state[p.n]));
+      document.getElementById("empty").style.display = visible.length ? "none" : "block";
+
+      grid.innerHTML = visible.map(p => {
+        const isRej = Boolean(state[p.n]);
+        const note = isRej ? (state[p.n].note || "").replace(/"/g, "&quot;") : "";
+        const src = `${p.dir}/base.jpg`;
+        return `
+          <article class="card ${isRej ? "rejected" : ""}">
+            <div class="img-box" onclick="openLightbox('${src}')">
+              <img src="${src}" alt="${p.n} ${p.title}" loading="lazy" />
+              <span class="pill-num">#${p.n}</span>
+              <span class="pill-fmt">${p.fmt}</span>
+              <div class="rejected-tag"><span>REPETIR</span></div>
+            </div>
+            <div class="meta">
+              <div class="title-row">
+                <div class="title">${p.title}</div>
+              </div>
+              <button class="btn-reject" onclick="toggleReject('${p.n}')">
+                ${isRej ? "✕ Marcada per repetir (desmarcar)" : "Marcar per repetir"}
+              </button>
+              <input class="note" type="text" placeholder="Motiu opcional (ex: més zoom, més llum...)"
+                value="${note}" oninput="updateNote('${p.n}', this.value)" />
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    render();
+  </script>
+</body>
+</html>
